@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Auto Slider</title>
+  <style>
+    .slider {
+      position: relative;
+      width: 400px;
+      height: 250px;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      width: 100%;
+      display: none;
+    }
+    .slide.active {
+      display: block;
+    }
+  </style>
+</head>
+
+
+
+<body>
+
+  <div class="slider">
+    <div class="slide active">X</div>
+    <div class="slide">Y</div>
+    <div class="slide">Z</div>
+  </div>
+
+  <script>
+    let slides = document.querySelectorAll('.slide');
+    let current = 0;
+
+    function autoSlider() {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }
+
+    setInterval(autoSlider, 2000); // 2seconds
+  </script>
+
+</body>
+</html>
